@@ -1,0 +1,31 @@
+name: Notify me about new blog comments
+
+on:
+  discussion_comment:
+    types: [created]
+
+permissions:
+  discussions: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.comment.user.login != github.repository_owner }}
+    steps:
+      - name: Mention the owner in the "Comment notifications" discussion (GitHub emails the mention)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_ID: ${{ github.event.repository.node_id }}
+          CATEGORY_ID: DIC_kwDORV6gJM4DFKAZ # "General"
+          OWNER: ${{ github.repository_owner }}
+          AUTHOR: ${{ github.event.comment.user.login }}
+          POST: ${{ github.event.discussion.title }}
+          BODY: ${{ github.event.comment.body }}
+          LINK: ${{ github.event.comment.html_url }}
+        run: |
+          id=$(gh api graphql -f q="repo:$REPO in:title \"Comment notifications\"" -f query='query($q:String!){search(query:$q,type:DISCUSSION,first:1){nodes{...on Discussion{id}}}}' --jq '.data.search.nodes[0].id // empty')
+          [ -n "$id" ] || id=$(gh api graphql -f r="$REPO_ID" -f c="$CATEGORY_ID" -f b="New blog comments are posted here so @$OWNER gets an email." \
+            -f query='mutation($r:ID!,$c:ID!,$b:String!){createDiscussion(input:{repositoryId:$r,categoryId:$c,title:"Comment notifications",body:$b}){discussion{id}}}' --jq '.data.createDiscussion.discussion.id')
+          msg=$(printf '@%s new comment by **%s** on **%s**:\n\n%s\n\n[Reply on GitHub](%s)\n' "$OWNER" "$AUTHOR" "$POST" "$(printf '%s\n' "$BODY" | sed 's/^/> /')" "$LINK")
+          gh api graphql -f d="$id" -f b="$msg" -f query='mutation($d:ID!,$b:String!){addDiscussionComment(input:{discussionId:$d,body:$b}){comment{url}}}'

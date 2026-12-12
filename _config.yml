@@ -96,7 +96,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Intelligence from Cosmos # blog_name will be displayed in your blog page
-blog_description: I share interesting posts here!
+blog_description: Notes on mathematics, machine learning, AI alignment and quantum computing, plus ideas on methodology and research.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -111,10 +111,10 @@ related_blog_posts:
 # Giscus comments (RECOMMENDED)
 # Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
 giscus:
-  repo: # <your-github-user-name>/<your-github-repo-name>
-  repo_id: # leave empty or specify your repo_id (see https://giscus.app/)
-  category: Comments # name of the category under which discussions will be created
-  category_id: # leave empty or specify your category_id (see https://giscus.app/)
+  repo: AgastyaAgrawal/AgastyaAgrawal.github.io
+  repo_id: R_kgDORV6gJA
+  category: Announcements # only maintainers can open threads here; giscus creates one per post
+  category_id: DIC_kwDORV6gJM4DFKAY
   mapping: title # identify discussions by post title
   strict: 1 # use strict identification mode
   reactions_enabled: 1 # enable (1) or disable (0) emoji reactions
@@ -147,6 +147,9 @@ disqus_shortname: Intelligence from Cosmos # put your disqus shortname
 # -----------------------------------------------------------------------------
 # Newsletter
 # -----------------------------------------------------------------------------
+
+subscribe:
+  buttondown_username: AgastyaAgrawal
 
 newsletter:
   enabled: false
@@ -238,6 +241,11 @@ plugins:
 # Sitemap settings
 defaults:
   - scope:
+      path: ""
+      type: "posts"
+    values:
+      giscus_comments: true
+  - scope:
       path: "assets"
     values:
       sitemap: false
@@ -275,8 +283,8 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: [] # these tags will be displayed on the front page of your blog
+display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
@@ -465,7 +473,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Source+Serif+4:400,400i,600|Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:
