@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-blog",
           title: "Blog",
-          description: "I share interesting blogs here.",
+          description: "Notes on mathematics, machine learning, AI alignment and quantum computing, plus ideas on methodology and research.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/blog/";

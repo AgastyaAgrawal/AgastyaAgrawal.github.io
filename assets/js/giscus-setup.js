@@ -19,9 +19,9 @@ function determineGiscusTheme() {
   let giscusAttributes = {
     src: "https://giscus.app/client.js",
     "data-repo": "AgastyaAgrawal/AgastyaAgrawal.github.io",
-    "data-repo-id": "",
-    "data-category": "Comments",
-    "data-category-id": "",
+    "data-repo-id": "R_kgDORV6gJA",
+    "data-category": "Announcements",
+    "data-category-id": "DIC_kwDORV6gJM4DFKAY",
     "data-mapping": "title",
     "data-strict": "1",
     "data-reactions-enabled": "1",
