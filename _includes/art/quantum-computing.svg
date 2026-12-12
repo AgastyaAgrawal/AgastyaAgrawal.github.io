@@ -1,0 +1,13 @@
+<svg class="art" viewBox="0 0 160 100" aria-hidden="true">
+<circle class="soft" cx="80" cy="52" r="34"/>
+<path class="faint dash" d="M46,52 A34,10.2 0 0 1 114,52"/>
+<path class="soft" d="M46,52 A34,10.2 0 0 0 114,52"/>
+<line class="faint dash" x1="80" y1="18" x2="80" y2="86"/>
+<polyline class="faint dash" points="80,52 102.6,55.9 102.6,34.1"/>
+<line class="accent" x1="80" y1="52" x2="102.6" y2="34.1"/>
+<circle class="dot accent" cx="102.6" cy="34.1" r="2.6"/>
+<circle class="dot" cx="80" cy="52" r="1.4"/>
+<text x="107.6" y="32.1" class="accent-text">ψ</text>
+<text x="84" y="15">|0⟩</text>
+<text x="84" y="95">|1⟩</text>
+</svg>

@@ -7,44 +7,48 @@ nav: true
 nav_order: 2
 ---
 
-{% assign total_minutes = 0 %}
-{% for p in site.posts %}{% assign m = p.content | number_of_words | divided_by: 180 | plus: 1 %}{% assign total_minutes = total_minutes | plus: m %}{% endfor %}
 {% assign all_tags = site.posts | map: "tags" | uniq | sort %}
 
-<section class="cosmos-hero">
-  <canvas id="cosmos" aria-hidden="true"></canvas>
-  <div class="cosmos-content">
-    <p class="eyebrow">The blog of {{ site.first_name }} {{ site.last_name }}</p>
-    <h1>{{ site.blog_name }}</h1>
-    <p class="cosmos-sub">{{ site.blog_description }}</p>
-    <div class="cosmos-actions">
-      {% if site.subscribe.buttondown_username %}<a class="btn-glow" href="#subscribe"><i class="fa-solid fa-envelope"></i> Subscribe</a>{% endif %}
-      <a class="btn-ghost" href="#posts"><i class="fa-solid fa-book-open"></i> Start reading</a>
-      <a class="btn-ghost icon" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed"><i class="fa-solid fa-rss"></i></a>
+<div class="post journal">
+  <header class="journal-head">
+    <div>
+      <h1>{{ site.blog_name }}</h1>
+      <p class="journal-sub">{{ site.blog_description }}</p>
+      <p class="journal-links">
+        <span>Essays by {{ site.first_name }} {{ site.last_name }}</span>
+        {% if site.subscribe.buttondown_username %}<a href="#subscribe">Subscribe</a>{% endif %}
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </p>
     </div>
-    <dl class="cosmos-stats">
-      <div><dt>{{ site.posts | size }}</dt><dd>essays</dd></div>
-      <div><dt>{{ total_minutes }}</dt><dd>minutes of reading</dd></div>
-      <div><dt>{{ all_tags | size }}</dt><dd>topics</dd></div>
-    </dl>
-  </div>
-  <a class="scroll-cue" href="#posts" aria-label="Scroll to posts"><i class="fa-solid fa-chevron-down"></i></a>
-</section>
+    <figure class="sunrise">{% include art/sunrise.svg %}</figure>
+  </header>
 
-<div class="post blog-index" id="posts">
-  <nav class="blog-filter" aria-label="Filter by topic">
-    <button class="chip active" data-tag="">all</button>
-    {% for tag in all_tags %}<button class="chip" data-tag="{{ tag }}">{{ tag }}</button>{% endfor %}
+  <nav class="journal-filter" aria-label="Filter by topic">
+    <button class="active" data-tag="">All</button>
+    {% for tag in all_tags %}<button data-tag="{{ tag }}">{{ tag | replace: '-', ' ' }}</button>{% endfor %}
   </nav>
 
-  <div class="post-grid">
-    {% for post in site.posts %}
-      {% include post_card.liquid post=post featured=forloop.first %}
+{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for year in by_year %}
+
+  <section class="journal-year">
+    <h2>{{ year.name }}</h2>
+    {% for post in year.items %}
+      {% include entry.liquid post=post %}
     {% endfor %}
-  </div>
+  </section>
+  {% endfor %}
 
 {% include subscribe.liquid %}
 
 </div>
 
-<script defer src="{{ '/assets/js/blog-art.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+  document.querySelectorAll(".journal-filter button").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".journal-filter button").forEach((x) => x.classList.toggle("active", x === b));
+      document.querySelectorAll(".journal .entry").forEach((e) => (e.hidden = b.dataset.tag && !e.dataset.tags.split(" ").includes(b.dataset.tag)));
+      document.querySelectorAll(".journal-year").forEach((s) => (s.hidden = !s.querySelector(".entry:not([hidden])")));
+    })
+  );
+</script>

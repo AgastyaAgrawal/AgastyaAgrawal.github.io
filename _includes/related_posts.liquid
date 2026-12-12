@@ -10,14 +10,12 @@
   {% endif %}
 {% endfor %}
 {% if related.size == 0 %}{% assign related = site.related_posts %}{% endif %}
-{% assign related = related | slice: 0, 2 %}
+{% assign related = related | slice: 0, 3 %}
 {% if related.size > 0 %}
   <section class="related-posts">
     <h2>Keep reading</h2>
-    <div class="post-grid">
-      {% for post in related %}
-        {% include post_card.liquid post=post compact=true %}
-      {% endfor %}
-    </div>
+    {% for post in related %}
+      {% include entry.liquid post=post compact=true date_format='%b %Y' %}
+    {% endfor %}
   </section>
 {% endif %}

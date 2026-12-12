@@ -1,0 +1,21 @@
+{% assign p = include.post %}
+{% assign fmt = include.date_format | default: '%b %-d' %}
+{% assign read_time = p.content | number_of_words | divided_by: 180 | plus: 1 %}
+<article class="entry{% if include.compact %} compact{% endif %}" data-tags="{{ p.tags | join: ' ' }}">
+  <time class="entry-date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: fmt }}</time>
+  <div class="entry-body">
+    <h3 class="entry-title">
+      <a href="{{ p.redirect | default: p.url | relative_url }}">{{ p.title }}</a>
+    </h3>
+    {% unless include.compact %}
+      <p class="entry-desc">{{ p.description }}</p>
+      <p class="entry-meta">
+        {{ read_time }} min read
+        {% for tag in p.tags -%}
+          <span>{{ tag | replace: '-', ' ' }}</span>
+        {%- endfor %}
+      </p>
+    {% endunless %}
+  </div>
+  {% include post_art.liquid post=p %}
+</article>

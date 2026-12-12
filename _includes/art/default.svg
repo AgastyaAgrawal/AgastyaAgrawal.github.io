@@ -1,0 +1,31 @@
+<svg class="art" viewBox="0 0 160 100" aria-hidden="true">
+<defs><linearGradient id="hz160" x1="0" x2="1"><stop offset="0" class="stop-0"/><stop offset=".5" class="stop-1"/><stop offset="1" class="stop-0"/></linearGradient><radialGradient id="gl160"><stop offset="0" class="sun-stop" stop-opacity=".22"/><stop offset="1" class="sun-stop" stop-opacity="0"/></radialGradient><clipPath id="sky160"><rect x="0" y="0" width="160" height="64"/></clipPath><clipPath id="ground160"><rect x="0" y="64" width="160" height="64"/></clipPath></defs>
+<ellipse clip-path="url(#ground160)" cx="80" cy="64" rx="44" ry="13.2" fill="url(#gl160)" stroke="none" opacity=".8"/>
+<g clip-path="url(#sky160)"><g class="rise">
+<circle cx="80" cy="64" r="44" fill="url(#gl160)" stroke="none"/>
+<circle class="sun sun-fill" cx="80" cy="64" r="17"/>
+<line class="sun ray" x1="58.7" y1="58.3" x2="53.0" y2="56.8"/>
+<line class="sun ray" x1="60.9" y1="53.0" x2="52.3" y2="48.0"/>
+<line class="sun ray" x1="64.4" y1="48.4" x2="60.2" y2="44.2"/>
+<line class="sun ray" x1="69.0" y1="44.9" x2="64.0" y2="36.3"/>
+<line class="sun ray" x1="74.3" y1="42.7" x2="72.8" y2="37.0"/>
+<line class="sun ray" x1="80.0" y1="42.0" x2="80.0" y2="32.0"/>
+<line class="sun ray" x1="85.7" y1="42.7" x2="87.2" y2="37.0"/>
+<line class="sun ray" x1="91.0" y1="44.9" x2="96.0" y2="36.3"/>
+<line class="sun ray" x1="95.6" y1="48.4" x2="99.8" y2="44.2"/>
+<line class="sun ray" x1="99.1" y1="53.0" x2="107.7" y2="48.0"/>
+<line class="sun ray" x1="101.3" y1="58.3" x2="107.0" y2="56.8"/>
+</g></g>
+<line x1="0" y1="64" x2="160" y2="64" stroke="url(#hz160)"/>
+<line class="furrow" style="opacity:0.10" x1="68.9" y1="68" x2="-20.0" y2="100"/>
+<line class="furrow" style="opacity:0.17" x1="71.1" y1="68" x2="0.0" y2="100"/>
+<line class="furrow" style="opacity:0.24" x1="73.3" y1="68" x2="20.0" y2="100"/>
+<line class="furrow" style="opacity:0.31" x1="75.6" y1="68" x2="40.0" y2="100"/>
+<line class="furrow" style="opacity:0.38" x1="77.8" y1="68" x2="60.0" y2="100"/>
+<line class="furrow" style="opacity:0.45" x1="80.0" y1="68" x2="80.0" y2="100"/>
+<line class="furrow" style="opacity:0.38" x1="82.2" y1="68" x2="100.0" y2="100"/>
+<line class="furrow" style="opacity:0.31" x1="84.4" y1="68" x2="120.0" y2="100"/>
+<line class="furrow" style="opacity:0.24" x1="86.7" y1="68" x2="140.0" y2="100"/>
+<line class="furrow" style="opacity:0.17" x1="88.9" y1="68" x2="160.0" y2="100"/>
+<line class="furrow" style="opacity:0.10" x1="91.1" y1="68" x2="180.0" y2="100"/>
+</svg>

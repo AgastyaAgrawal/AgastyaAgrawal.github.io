@@ -95,7 +95,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: Intelligence from Cosmos # blog_name will be displayed in your blog page
+blog_name: Towards Intelligence # blog_name will be displayed in your blog page
 blog_description: Notes on mathematics, machine learning, AI alignment and quantum computing, plus ideas on methodology and research.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
@@ -473,7 +473,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Source+Serif+4:400,400i,600|Fraunces:400,500,600,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:

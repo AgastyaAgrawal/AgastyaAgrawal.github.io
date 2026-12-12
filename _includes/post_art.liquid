@@ -1,0 +1,7 @@
+{% capture has_art %}{% file_exists _includes/art/{{ include.post.slug }}.svg %}{% endcapture %}
+{% if has_art == 'true' %}
+  {% capture art_path %}art/{{ include.post.slug }}.svg{% endcapture %}
+{% else -%}
+  {%- assign art_path = 'art/default.svg' -%}
+{%- endif %}
+<div class="art-plate">{% include {{ art_path }} %}</div>

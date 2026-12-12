@@ -1,0 +1,24 @@
+<svg class="art" viewBox="0 0 160 100" aria-hidden="true">
+<line class="soft" x1="28" y1="82" x2="64" y2="88"/>
+<line class="soft" x1="64" y1="88" x2="100" y2="80"/>
+<line class="soft" x1="100" y1="80" x2="136" y2="86"/>
+<path class="soft" d="M28,82 Q64,70 100,80"/>
+<line class="faint dash" x1="28" y1="82" x2="28" y2="39"/>
+<polygon class="soft plane" points="16,39 33,39 40,29 23,29"/>
+<circle class="dot" cx="28" cy="82" r="2.4"/>
+<line class="faint dash" x1="64" y1="88" x2="64" y2="45"/>
+<polygon class="soft plane" points="52,45 69,45 76,35 59,35"/>
+<circle class="dot" cx="64" cy="88" r="2.4"/>
+<line class="faint dash" x1="100" y1="80" x2="100" y2="39"/>
+<polygon class="soft plane" points="88,39 105,39 112,29 95,29"/>
+<circle class="dot" cx="100" cy="80" r="2.4"/>
+<line class="faint dash" x1="136" y1="86" x2="136" y2="45"/>
+<polygon class="soft plane" points="124,45 141,45 148,35 131,35"/>
+<circle class="dot" cx="136" cy="86" r="2.4"/>
+<path class="accent" d="M36,28 Q46.0,20 56,34"/>
+<polyline class="accent" points="56.1,29.0 56,34 51.2,32.5"/>
+<path class="accent" d="M72,34 Q82.0,20 92,28"/>
+<polyline class="accent" points="90.8,23.2 92,28 87.0,27.8"/>
+<path class="accent" d="M108,28 Q118.0,20 128,34"/>
+<polyline class="accent" points="128.1,29.0 128,34 123.2,32.5"/>
+</svg>

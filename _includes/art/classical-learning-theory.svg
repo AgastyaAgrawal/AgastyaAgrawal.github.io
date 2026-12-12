@@ -1,0 +1,16 @@
+<svg class="art" viewBox="0 0 160 100" aria-hidden="true">
+<line class="soft" x1="51.7" y1="71.7" x2="71.0" y2="22.0"/>
+<line class="soft" x1="86.0" y1="22.0" x2="110" y2="67.3"/>
+<line class="accent" x1="38" y1="62" x2="126" y2="58"/>
+<line class="accent faint-accent" x1="44.0" y1="61.7" x2="41.0" y2="66.2"/>
+<line class="accent faint-accent" x1="53.5" y1="61.3" x2="50.5" y2="65.8"/>
+<line class="accent faint-accent" x1="63.0" y1="60.9" x2="60.0" y2="65.4"/>
+<line class="accent faint-accent" x1="72.5" y1="60.4" x2="69.5" y2="64.9"/>
+<line class="accent faint-accent" x1="82.0" y1="60.0" x2="79.0" y2="64.5"/>
+<line class="accent faint-accent" x1="91.5" y1="59.6" x2="88.5" y2="64.1"/>
+<line class="accent faint-accent" x1="101.0" y1="59.1" x2="98.0" y2="63.6"/>
+<line class="accent faint-accent" x1="110.5" y1="58.7" x2="107.5" y2="63.2"/>
+<line class="accent faint-accent" x1="120.0" y1="58.3" x2="117.0" y2="62.8"/>
+<circle class="ring" cx="48" cy="34" r="3.4"/><circle class="ring" cx="112" cy="30" r="3.4"/>
+<circle class="dot accent" cx="82" cy="76" r="3.4"/>
+</svg>

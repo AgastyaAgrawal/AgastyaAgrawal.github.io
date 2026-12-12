@@ -1,7 +1,7 @@
 {% if site.subscribe.buttondown_username %}
-  <section id="subscribe" class="subscribe-box">
-    <h3><i class="fa-solid fa-envelope-open-text"></i> Get new posts by email</h3>
-    <p>One email whenever I publish something new. No spam, unsubscribe anytime.</p>
+  <section id="subscribe" class="subscribe">
+    <h2>Subscribe</h2>
+    <p>An email when a new essay is published. Nothing else.</p>
     <form
       action="https://buttondown.com/api/emails/embed-subscribe/{{ site.subscribe.buttondown_username }}"
       method="post"
@@ -10,10 +10,10 @@
     >
       <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
       <input type="hidden" name="tag" value="blog">
-      <button type="submit">Subscribe</button>
+      <button type="submit">Subscribe &rarr;</button>
     </form>
-    <p class="subscribe-done" hidden>Almost there: check your inbox to confirm your subscription.</p>
+    <p class="subscribe-done" hidden>Thanks. Check your inbox to confirm.</p>
     <iframe name="subscribe-frame" hidden></iframe>
-    <p class="subscribe-alt">or follow via <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
+    <p class="subscribe-alt">Or follow by <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
   </section>
 {% endif %}

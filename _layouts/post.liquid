@@ -13,40 +13,39 @@ layout: default
   </style>
 {% endif %}
 
-<div class="post">
+<div class="post{% if url_beginning == '/blog/' %} essay{% endif %}">
   {% assign read_time = content | number_of_words | divided_by: 180 | plus: 1 %}
   <header class="post-header">
+    <div class="post-header-text">
+      {% if tags != '' %}
+        <p class="post-kicker">
+          {% for tag in page.tags %}
+            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag | replace: '-', ' ' }}</a>
+          {% endfor %}
+        </p>
+      {% endif %}
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.description %}
+        <p class="post-subtitle">{{ page.description }}</p>
+      {% endif %}
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+        {% if page.author -%}
+          <span>{{ page.author }}</span>
+        {%- endif %}
+        <span>{{ read_time }} min read</span>
+        {% assign last_date = page.last_modified_at | default: page.last_updated %}
+        {% if last_date -%}
+          <span>updated {{ last_date | date: '%B %-d, %Y' }}</span>
+        {%- endif %}
+        {% if page.meta -%}
+          <span>{{ page.meta }}</span>
+        {%- endif %}
+      </p>
+    </div>
     {% if url_beginning == '/blog/' %}
-      {% for q in site.posts -%}
-        {%- if q.url == page.url -%}
-          {%- assign art_i = forloop.index0 -%}
-          {%- break -%}
-        {%- endif -%}
-      {%- endfor %}
-      <div class="post-hero-art"><canvas data-seed="{{ page.title | escape }}" data-i="{{ art_i }}" aria-hidden="true"></canvas></div>
+      {% include post_art.liquid post=page %}
     {% endif %}
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-subtitle">{{ page.description }}</p>
-    {% endif %}
-    <p class="post-meta">
-      {{ page.date | date: '%B %d, %Y' }}
-      {% if page.author %}&middot; {{ page.author }}{% endif %}
-      &middot; {{ read_time }} min read
-      {% assign last_date = page.last_modified_at | default: page.last_updated %}
-      {% if last_date %}&middot; updated {{ last_date | date: '%B %d, %Y' }}{% endif %}
-      {% if page.meta %}&middot; {{ page.meta }}{% endif %}
-    </p>
-    <p class="post-tags">
-      {% for tag in page.tags %}
-        <a class="tag" href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">#{{ tag }}</a>
-      {% endfor %}
-      {% for category in page.categories %}
-        <a class="tag" href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"
-          ><i class="fa-solid fa-tag fa-xs"></i> {{ category -}}
-        </a>
-      {% endfor %}
-    </p>
   </header>
 
   <article class="post-content">
@@ -73,32 +72,20 @@ layout: default
   {% endif %}
 
   {% if url_beginning == '/blog/' %}
-    <div class="post-share">
-      <span>Share:</span>
+    <p class="post-share">
+      <span>Share</span>
       <a
         href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url | url_encode }}"
         target="_blank"
         rel="noopener"
-        aria-label="Share on X"
-        ><i class="fa-brands fa-x-twitter"></i
-      ></a>
-      <a
-        href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}"
-        target="_blank"
-        rel="noopener"
-        aria-label="Share on LinkedIn"
-        ><i class="fa-brands fa-linkedin"></i
-      ></a>
-      <a href="mailto:?subject={{ page.title | url_encode }}&body={{ page.url | absolute_url | url_encode }}" aria-label="Share by email"
-        ><i class="fa-solid fa-envelope"></i
-      ></a>
-      <button
-        onclick="navigator.clipboard.writeText(location.href.split('#')[0]); this.innerHTML='<i class=&quot;fa-solid fa-check&quot;></i>'"
-        aria-label="Copy link"
+        >X</a
       >
-        <i class="fa-solid fa-link"></i>
-      </button>
-    </div>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener"
+        >LinkedIn</a
+      >
+      <a href="mailto:?subject={{ page.title | url_encode }}&body={{ page.url | absolute_url | url_encode }}">Email</a>
+      <button type="button" onclick="navigator.clipboard.writeText(location.href.split('#')[0]); this.textContent = 'Copied'">Copy link</button>
+    </p>
     {% include subscribe.liquid %}
   {% endif %}
 
@@ -116,6 +103,3 @@ layout: default
     {% include giscus.liquid %}
   {% endif %}
 </div>
-{% if url_beginning == '/blog/' %}
-  <script defer src="{{ '/assets/js/blog-art.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-{% endif %}
