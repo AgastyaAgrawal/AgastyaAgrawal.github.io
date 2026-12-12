@@ -6,6 +6,10 @@ footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
   font-size: 0.75rem;
 
+  @media (max-width: 576px) {
+    position: static;
+  }
+
   .container {
     color: var(--global-footer-text-color);
     padding-top: 9px;

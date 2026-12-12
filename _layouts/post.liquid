@@ -16,6 +16,15 @@ layout: default
 <div class="post">
   {% assign read_time = content | number_of_words | divided_by: 180 | plus: 1 %}
   <header class="post-header">
+    {% if url_beginning == '/blog/' %}
+      {% for q in site.posts -%}
+        {%- if q.url == page.url -%}
+          {%- assign art_i = forloop.index0 -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor %}
+      <div class="post-hero-art"><canvas data-seed="{{ page.title | escape }}" data-i="{{ art_i }}" aria-hidden="true"></canvas></div>
+    {% endif %}
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.description %}
       <p class="post-subtitle">{{ page.description }}</p>
@@ -107,3 +116,6 @@ layout: default
     {% include giscus.liquid %}
   {% endif %}
 </div>
+{% if url_beginning == '/blog/' %}
+  <script defer src="{{ '/assets/js/blog-art.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}

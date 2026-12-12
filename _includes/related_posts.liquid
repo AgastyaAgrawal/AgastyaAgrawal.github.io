@@ -10,21 +10,14 @@
   {% endif %}
 {% endfor %}
 {% if related.size == 0 %}{% assign related = site.related_posts %}{% endif %}
-{% assign related = related | slice: 0, site.related_blog_posts.max_related %}
+{% assign related = related | slice: 0, 2 %}
 {% if related.size > 0 %}
   <section class="related-posts">
     <h2>Keep reading</h2>
-    {% for post in related %}
-      <a class="blog-card" href="{{ post.redirect | default: post.url | relative_url }}">
-        <time datetime="{{ post.date | date_to_xmlschema }}">
-          <span class="day">{{ post.date | date: '%d' }}</span>
-          <span class="month">{{ post.date | date: '%b %y' }}</span>
-        </time>
-        <div class="blog-card-body">
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.description }}</p>
-        </div>
-      </a>
-    {% endfor %}
+    <div class="post-grid">
+      {% for post in related %}
+        {% include post_card.liquid post=post compact=true %}
+      {% endfor %}
+    </div>
   </section>
 {% endif %}

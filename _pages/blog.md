@@ -7,66 +7,44 @@ nav: true
 nav_order: 2
 ---
 
-<div class="post blog-index">
-  <header class="blog-hero">
-    <h1>{{ site.blog_name }}</h1>
-    <p>{{ site.blog_description }}</p>
-    <div class="blog-hero-links">
-      {% if site.subscribe.buttondown_username %}<a href="#subscribe"><i class="fa-solid fa-envelope"></i> Subscribe</a>{% endif %}
-      <a href="{{ '/feed.xml' | relative_url }}"><i class="fa-solid fa-rss"></i> RSS</a>
-      <span>{{ site.posts | size }} posts</span>
-    </div>
-  </header>
-
+{% assign total_minutes = 0 %}
+{% for p in site.posts %}{% assign m = p.content | number_of_words | divided_by: 180 | plus: 1 %}{% assign total_minutes = total_minutes | plus: m %}{% endfor %}
 {% assign all_tags = site.posts | map: "tags" | uniq | sort %}
 
-  <nav class="blog-filter">
+<section class="cosmos-hero">
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <div class="cosmos-content">
+    <p class="eyebrow">The blog of {{ site.first_name }} {{ site.last_name }}</p>
+    <h1>{{ site.blog_name }}</h1>
+    <p class="cosmos-sub">{{ site.blog_description }}</p>
+    <div class="cosmos-actions">
+      {% if site.subscribe.buttondown_username %}<a class="btn-glow" href="#subscribe"><i class="fa-solid fa-envelope"></i> Subscribe</a>{% endif %}
+      <a class="btn-ghost" href="#posts"><i class="fa-solid fa-book-open"></i> Start reading</a>
+      <a class="btn-ghost icon" href="{{ '/feed.xml' | relative_url }}" aria-label="RSS feed"><i class="fa-solid fa-rss"></i></a>
+    </div>
+    <dl class="cosmos-stats">
+      <div><dt>{{ site.posts | size }}</dt><dd>essays</dd></div>
+      <div><dt>{{ total_minutes }}</dt><dd>minutes of reading</dd></div>
+      <div><dt>{{ all_tags | size }}</dt><dd>topics</dd></div>
+    </dl>
+  </div>
+  <a class="scroll-cue" href="#posts" aria-label="Scroll to posts"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<div class="post blog-index" id="posts">
+  <nav class="blog-filter" aria-label="Filter by topic">
     <button class="chip active" data-tag="">all</button>
-    {% for tag in all_tags %}
-      <button class="chip" data-tag="{{ tag }}">{{ tag }}</button>
-    {% endfor %}
+    {% for tag in all_tags %}<button class="chip" data-tag="{{ tag }}">{{ tag }}</button>{% endfor %}
   </nav>
 
-{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-{% for year in by_year %}
-
-  <section class="blog-year">
-    <h2 class="blog-year-label">{{ year.name }}</h2>
-    {% for post in year.items %}
-      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-      <a class="blog-card" href="{{ post.redirect | default: post.url | relative_url }}" data-tags="{{ post.tags | join: ' ' }}">
-        <time datetime="{{ post.date | date_to_xmlschema }}">
-          <span class="day">{{ post.date | date: '%d' }}</span>
-          <span class="month">{{ post.date | date: '%b' }}</span>
-        </time>
-        <div class="blog-card-body">
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.description }}</p>
-          <div class="blog-card-meta">
-            <span><i class="fa-regular fa-clock"></i> {{ read_time }} min</span>
-            {% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
-          </div>
-        </div>
-      </a>
+  <div class="post-grid">
+    {% for post in site.posts %}
+      {% include post_card.liquid post=post featured=forloop.first %}
     {% endfor %}
-  </section>
-  {% endfor %}
+  </div>
 
 {% include subscribe.liquid %}
 
 </div>
 
-<script>
-  document.querySelectorAll(".blog-filter .chip").forEach((chip) =>
-    chip.addEventListener("click", () => {
-      document.querySelectorAll(".blog-filter .chip").forEach((c) => c.classList.toggle("active", c === chip));
-      const tag = chip.dataset.tag;
-      document.querySelectorAll(".blog-card").forEach((card) => {
-        card.hidden = tag && !card.dataset.tags.split(" ").includes(tag);
-      });
-      document.querySelectorAll(".blog-year").forEach((s) => {
-        s.hidden = !s.querySelector(".blog-card:not([hidden])");
-      });
-    })
-  );
-</script>
+<script defer src="{{ '/assets/js/blog-art.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
