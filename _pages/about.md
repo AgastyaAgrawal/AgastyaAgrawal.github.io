@@ -212,7 +212,7 @@ social: true
 
   <div class="profile-content home-section">
     <div class="profile-text">
-      <p>Hi! I am Agastya Agrawal, a second-year undergraduate at the <a href="https://www.cmi.ac.in/" target="_blank" class="text-link">Chennai Mathematical Institute</a>, pursuing my bachelor's in mathematics and computer science. I am passionate about interpreting artificial intelligence to help drive progress toward safe superintelligence. I particularly enjoy analyzing neural networks through a rigorous mathematical lens, and I am interested in applying mathematics, probability, and statistics to understand complex real-world structures. Please head to my blog or research section to learn more!</p>
+      <p>Hi! I am Agastya Agrawal, a third-year undergraduate at the <a href="https://www.cmi.ac.in/" target="_blank" class="text-link">Chennai Mathematical Institute</a>, pursuing my bachelor's in mathematics and computer science. My goal is to make sure superintelligence is aligned. I firmly believe that we need to spend all resources on this problem. But this is not a software bug, this is a complicated problem. Please head to my blog or research section to learn more about what I am doing.</p>
 
       <p><em>I am always open to collaborations or discussions about these topics, so please don't hesitate to reach out!</em></p>
 
@@ -228,7 +228,7 @@ social: true
     <h2>Research</h2>
     <p>I study Singular Learning Theory, and in particular the connections it reveals within Reinforcement Learning. I am developing my understanding in a growing set of <a href="https://agastyaagrawal.github.io/Singular_Learning_Theory/intro-bayesian/" target="_blank" class="text-link">notes on Singular Learning Theory</a>, which build up from its Bayesian foundations toward these ideas.</p>
 
-    <p>I also research deceptive models that exhibit unfaithful Chain of Thought. This builds directly upon my recent independent research, <a href="https://www.lesswrong.com/posts/EkuGSFCDQJr4qnXZK/uncovering-unfaithful-cot-in-deceptive-models-2" target="_blank" class="text-link">Uncovering Unfaithful CoT in Deceptive Models</a>.</p>
+    <p>I am doing a bunch of very interesting and instructive empirical experiments for practice. You can find them <a href="https://github.com/AgastyaAgrawal/empirical-dec" target="_blank" class="text-link">here</a> and try them out on your own.</p>
 
     <p>This June, I attended the <a href="https://www.lesswrong.com/posts/moG6k8mJiGvH4zc8j/what-is-the-iliad-intensive" target="_blank" class="text-link">Iliad Intensive</a>, a month-long, mathematically rigorous course on foundational AI alignment, hosted at the <a href="https://www.safeai.org.uk/" target="_blank" class="text-link">London Initiative for Safe AI (LISA)</a>.</p>
 
@@ -244,7 +244,7 @@ social: true
 
 <div class="home-section">
     <h2>Talks</h2>
-    <p>I enjoy talking about mathematics and its applications, AI interpretability, and machine learning in general. Currently, I am hosting a Deep Learning Reading Group with <strong>TWIML</strong>.</p>
+    <p>I enjoy talking about mathematics and its applications, AI interpretability, and machine learning in general.</p>
     
     <div class="card hoverable mt-4 mb-4" style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.08); transition: transform 0.2s ease-in-out;">
       <div class="row no-gutters g-0">
